@@ -1,3 +1,7 @@
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["pandas>=3.1.0", "pyarrow>=26.0.0"]
+# ///
 """Limpia la ENAHO anual: sumaria (módulo 34) y miembros (módulo 02).
 
 Siete pasos, siempre en el mismo orden: leer, normalizar, filtrar, unir,

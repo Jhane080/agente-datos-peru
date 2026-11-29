@@ -25,7 +25,8 @@ La respuesta completa está en [`informes/informe_final.md`](informes/informe_fi
 ## Cómo está armado
 
 ```
-.mcp.json                     conecta el servidor "peru" a Claude Code
+.claude-plugin/               manifiesto del plugin (plugin.json) y su marketplace (marketplace.json)
+.mcp.json                     conecta el servidor "peru" a Claude Code al abrir esta carpeta
 mcp/server.py                 el servidor MCP: BCRP, microdatos INEI y REDATAM
 mcp/test_server.py            10 pruebas: las 8 de la sesión 04 y 2 propias
 .claude/skills/               cinco skills (cuatro de la sesión 16 y una propia)
@@ -163,3 +164,40 @@ Dentro de Claude, pide en tus palabras:
 - «Baja el módulo de características del productor de la ENA 2025»
 
 La primera vez, Claude Code pide aprobar el servidor `peru` de `.mcp.json`.
+
+## Instalarlo como plugin de Claude Code
+
+El repositorio también es un plugin de Claude Code: trae el servidor MCP y las cinco skills a cualquier carpeta, sin
+clonar nada. Solo necesitas [uv](https://docs.astral.sh/uv/). Dentro de Claude Code:
+
+```
+/plugin marketplace add Jhane080/agente-datos-peru
+/plugin install agente-datos-peru@agente-datos-peru
+```
+
+Desde Claude Code 2.1.275 basta una línea: `/plugin install agente-datos-peru --marketplace Jhane080/agente-datos-peru`.
+Desde la terminal: `claude plugin marketplace add Jhane080/agente-datos-peru` y luego
+`claude plugin install agente-datos-peru@agente-datos-peru`.
+
+Qué cambia frente a clonar el repositorio:
+
+- **Las skills llevan el nombre del plugin:** `/agente-datos-peru:limpiando-enaho`, `/agente-datos-peru:mapeando-enaho`,
+  etc. También se activan solas cuando las pides en tus palabras.
+- **El servidor aparece en `/mcp` como `plugin:agente-datos-peru:peru`.** La primera vez tarda uno o dos minutos en
+  arrancar, porque uv instala las dependencias en la carpeta de datos del plugin (`~/.claude/plugins/data/`). En
+  computadoras lentas, importar pandas puede pasar los 30 segundos que Claude Code espera por defecto; si `/mcp` dice
+  que se agotó el tiempo, abre Claude Code con más margen: `MCP_TIMEOUT=120000 claude`.
+- **Lo que se baja y se produce queda en la carpeta donde abriste Claude Code** (`datos/`, `salidas/`, `figuras/`,
+  `mapas/`), no dentro del plugin.
+
+Cómo está hecho: `.claude-plugin/plugin.json` declara el plugin, apunta a las skills de `.claude/skills/` y define el
+servidor con `${CLAUDE_PLUGIN_ROOT}`, para que funcione desde la copia instalada. `.claude-plugin/marketplace.json`
+convierte el propio repositorio en un marketplace de un solo plugin. Las skills se quedan en `.claude/skills/` (y no en
+`skills/`) para que clonar el repositorio y abrir `claude` siga funcionando igual. Cada script de las skills declara sus
+dependencias en su encabezado (PEP 723), así `uv run` las encuentra aunque la carpeta abierta no sea este repositorio.
+
+Si instalas el plugin y además abres este repositorio clonado, verás el servidor y las skills dos veces (las del
+proyecto y las del plugin). Usa una sola de las dos formas, o desactiva el plugin en esa carpeta con `/plugin`.
+
+Para probar cambios sin instalar: `claude plugin validate .` en el repositorio, y `claude --plugin-dir <ruta al repositorio>`
+desde otra carpeta.

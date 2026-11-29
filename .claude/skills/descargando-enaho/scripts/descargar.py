@@ -1,3 +1,7 @@
+# /// script
+# requires-python = ">=3.12"
+# dependencies = []
+# ///
 """Descarga la ENAHO anual del portal de microdatos del INEI.
 
 Baja el módulo 34 (sumaria, una fila por hogar) y el módulo 02 (miembros,

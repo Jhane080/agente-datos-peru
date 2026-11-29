@@ -6,6 +6,7 @@
 Las cuentas las hace Python, no el modelo: así cada cifra sale de una llamada que se puede repetir.
 """
 import html
+import os
 import re
 import time
 import unicodedata
@@ -20,7 +21,10 @@ from fastmcp import FastMCP
 from fastmcp.exceptions import ToolError
 
 AQUI = Path(__file__).parent
-RAIZ = AQUI.parent
+# Dónde se guardan datos/, figuras/ y salidas/: la carpeta del proyecto abierto en Claude Code, que llega en
+# CLAUDE_PROJECT_DIR. Así, instalado como plugin, no escribe en la caché del plugin. Sin la variable (pytest, uso a
+# mano), es la raíz del repositorio, como antes.
+RAIZ = Path(os.environ.get("CLAUDE_PROJECT_DIR") or AQUI.parent)
 CATALOGO = RAIZ / "datos" / "catalogo_bcrp.csv"
 URL_CATALOGO = "https://estadisticas.bcrp.gob.pe/estadisticas/series/metadata"
 API = "https://estadisticas.bcrp.gob.pe/estadisticas/series/api"

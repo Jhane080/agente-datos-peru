@@ -1,3 +1,7 @@
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["geopandas>=1.2.0", "matplotlib>=3.11.2", "pandas>=3.1.0", "pyarrow>=26.0.0"]
+# ///
 """Mapa de la pobreza de la ENAHO por departamento.
 
 Lee salidas/hogares_<año>.parquet, calcula la pobreza ponderada de cada

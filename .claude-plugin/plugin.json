@@ -1,0 +1,24 @@
+{
+  "name": "agente-datos-peru",
+  "displayName": "Agente de datos del Perú",
+  "version": "0.2.0",
+  "description": "Datos oficiales del Perú en Claude Code: servidor MCP con las series del BCRP, los microdatos del INEI y el Censo 2017 (REDATAM), y cinco skills para descargar, limpiar, graficar, mapear y cruzar la ENAHO.",
+  "author": {
+    "name": "Jhanela Luz Carhuaz Fuster",
+    "url": "https://github.com/Jhane080"
+  },
+  "homepage": "https://github.com/Jhane080/agente-datos-peru",
+  "repository": "https://github.com/Jhane080/agente-datos-peru",
+  "keywords": ["peru", "enaho", "inei", "bcrp", "redatam", "pobreza", "mcp", "economia"],
+  "skills": "./.claude/skills/",
+  "mcpServers": {
+    "peru": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--quiet", "--project", "${CLAUDE_PLUGIN_ROOT}", "${CLAUDE_PLUGIN_ROOT}/mcp/server.py"],
+      "env": {
+        "UV_PROJECT_ENVIRONMENT": "${CLAUDE_PLUGIN_DATA}/venv"
+      }
+    }
+  }
+}

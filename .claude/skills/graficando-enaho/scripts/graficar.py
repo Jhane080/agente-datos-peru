@@ -1,3 +1,7 @@
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["matplotlib>=3.11.2", "pandas>=3.1.0", "pyarrow>=26.0.0"]
+# ///
 """Grafica la pobreza de la ENAHO ya limpia, en barras horizontales.
 
 Lee salidas/hogares_<año>.parquet o salidas/personas_<año>.parquet y guarda

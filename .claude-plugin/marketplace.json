@@ -1,0 +1,15 @@
+{
+  "name": "agente-datos-peru",
+  "description": "Marketplace de un solo plugin: el agente de datos del Perú.",
+  "owner": {
+    "name": "Jhanela Luz Carhuaz Fuster",
+    "url": "https://github.com/Jhane080"
+  },
+  "plugins": [
+    {
+      "name": "agente-datos-peru",
+      "source": "./",
+      "description": "Servidor MCP (BCRP, microdatos INEI, Censo 2017 en REDATAM) y cinco skills de la ENAHO."
+    }
+  ]
+}

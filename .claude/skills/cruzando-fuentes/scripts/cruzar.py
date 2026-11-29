@@ -1,3 +1,7 @@
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["matplotlib>=3.11.2", "pandas>=3.1.0", "pyarrow>=26.0.0"]
+# ///
 """Cruza la ENAHO de dos años con el Censo 2017 y deja los indicadores del informe.
 
 Lee:
